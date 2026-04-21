@@ -1,0 +1,11 @@
+# Private SSH keys - never commit these
+backdoor_key
+backdoor_key.pub
+
+# Compiled binary payloads
+*.elf
+*.exe
+*.bin
+
+# Claude internal directory
+.claude/

